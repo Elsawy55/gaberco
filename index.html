@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فاتورة جديدة - مصنع الأحذية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">مصنع <span>الأحذية</span></div>
+  <nav>
+    <a href="index.html" class="active">فاتورة جديدة</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <h1>إنشاء فاتورة بيع</h1>
+    <p class="sub">البيانات بتتسجل وتتخصم من المخزون أوتوماتيك عن طريق n8n</p>
+
+    <form id="invoiceForm">
+      <label for="customerName">اسم العميل</label>
+      <input type="text" id="customerName" required placeholder="مثال: محمد علي">
+
+      <label for="product">اسم المنتج</label>
+      <input type="text" id="product" required placeholder="مثال: حذاء رياضي موديل A">
+
+      <div class="row2">
+        <div>
+          <label for="quantity">الكمية</label>
+          <input type="number" id="quantity" min="1" step="1" required placeholder="مثال: 100">
+        </div>
+        <div>
+          <label for="unit">الوحدة</label>
+          <select id="unit">
+            <option value="Pair">زوج (Pair)</option>
+            <option value="Trayha">طرحة (Trayha)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="primary" id="submitBtn">حفظ الفاتورة وطباعتها</button>
+
+      <div class="msg" id="msgBox"></div>
+    </form>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

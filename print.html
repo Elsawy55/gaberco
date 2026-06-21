@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طباعة الفاتورة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="brand">مصنع <span>الأحذية</span></div>
+  <nav>
+    <a href="index.html">فاتورة جديدة</a>
+    <a href="reports.html">التقارير</a>
+  </nav>
+</div>
+
+<div class="invoice-box" id="invoiceBox">
+  <div class="invoice-head">
+    <div>
+      <h2>مصنع الأحذية</h2>
+      <div class="invoice-meta">فاتورة بيع</div>
+    </div>
+    <div style="text-align:left">
+      <div><strong>رقم الفاتورة:</strong> <span id="invNo">—</span></div>
+      <div class="invoice-meta" id="invDate">—</div>
+    </div>
+  </div>
+
+  <p><strong>اسم العميل:</strong> <span id="invCustomer">—</span></p>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>المنتج</th>
+        <th>الكمية</th>
+        <th>الوحدة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td id="invProduct">—</td>
+        <td id="invQty">—</td>
+        <td id="invUnit">—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">🖨️ طباعة الفاتورة</button>
+
+<script>
+  const data = JSON.parse(sessionStorage.getItem("lastInvoice") || "null");
+
+  if (!data) {
+    document.getElementById("invoiceBox").innerHTML =
+      "<p>لا توجد فاتورة لعرضها. من فضلك أنشئ فاتورة جديدة أولاً.</p>";
+  } else {
+    document.getElementById("invNo").textContent = data.invoiceNo;
+    document.getElementById("invDate").textContent = data.date;
+    document.getElementById("invCustomer").textContent = data.customerName;
+    document.getElementById("invProduct").textContent = data.product;
+    document.getElementById("invQty").textContent = data.quantity;
+    document.getElementById("invUnit").textContent = data.unit === "Pair" ? "زوج" : "طرحة";
+  }
+</script>
+
+</body>
+</html>
